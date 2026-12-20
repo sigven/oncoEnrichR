@@ -42,7 +42,7 @@ cancer-relevant annotations and analyses in an interactive report.
 
 ## Example report
 
-<a href="https://doi.org/10.5281/zenodo.21814264"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.21814264.svg" alt="DOI"></a>
+<a href="https://doi.org/10.5281/zenodo.4022173"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.4022173.svg" alt="DOI"></a>
 
 ## Citation
 

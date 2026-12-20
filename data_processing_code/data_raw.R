@@ -2,14 +2,14 @@
 source('../oncoEnrichR/data_processing_code/data_utility_functions.R')
 
 ####--- Database versions and update flags ----####
-msigdb_version <- 'v2026.1.Hs'
-wikipathways_version <- "20260710"
+msigdb_version <- 'v2026.2.Hs'
+wikipathways_version <- "20261210"
 netpath_version <- "2010"
-opentargets_version <- "2026.06"
-kegg_version <- "20260723"
+opentargets_version <- "2026.12"
+kegg_version <- "20261208"
 gencode_version <- "50"
-uniprot_release <- "2026_02"
-biogrid_release <- "5.0.260"
+uniprot_release <- "2026_04"
+biogrid_release <- "5.0.264"
 
 ## TCGA cohort filtering parameters
 min_pct_mutated_tcga_cohorts <- 2.0  # Minimum % of samples mutated in a cohort
@@ -18,7 +18,7 @@ min_tcga_cohort_size <- 25            # Minimum number of samples in a cohort
 ## Which databases to update or retrieve from last updated state
 db_updates <- list()
 db_updates[['omnipathdb']] <- FALSE
-db_updates[['hpa']] <- FALSE
+db_updates[['hpa']] <- TRUE
 db_updates[['tissuecelldb']] <- FALSE
 db_updates[['ot']] <- FALSE
 db_updates[['tcga']] <- FALSE
@@ -28,10 +28,10 @@ db_updates[['tftargetdb']] <- FALSE
 db_updates[['subcelldb']] <- FALSE
 db_updates[['ligand_receptor_db']] <- FALSE
 db_updates[['cellmodeldb']] <- FALSE
-db_updates[['biogrid']] <- TRUE
+db_updates[['biogrid']] <- FALSE
 db_updates[['pfamdb']] <- FALSE
 
-oe_version <- "1.6.2"
+oe_version <- "1.6.3"
 
 data_raw_dir <-
   "/Users/sigven/project_data/packages/package__oncoEnrichR/db/raw"
@@ -190,9 +190,12 @@ opentarget_associations <-
     direct_associations_only = T,
     update = db_updates[['ot']])
 
-oedb[['otdb']] <- quantify_gene_cancer_relevance(
-  ot_associations = opentarget_associations,
-  cache_dir = data_raw_dir)
+## cancer relevance ranks and gene-disease associations from geneOncoX
+## (opentarget_associations above is still needed for tractability
+## annotations in the gene xref)
+oedb[['otdb']] <- get_otdb_from_geneoncox(
+  cache_dir = data_raw_dir,
+  opentargets_version = opentargets_version)
 
 ####---Transcript xrefs ----####
 oedb[['genedb']][['transcript_xref']] <-

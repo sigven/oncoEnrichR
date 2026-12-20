@@ -4,5 +4,7 @@ export(cancer_association_rank)
 export(load_db)
 export(onco_enrich)
 export(write)
-importFrom(rlang,":=")
-importFrom(rlang,.data)
+importFrom(rlang,
+  ":=",
+  .data
+)

@@ -7,6 +7,22 @@ vignette: >
   %\usepackage[UTF-8]{inputenc}
 ---
 
+## Version 1.6.3
+
+* Date: 2026-12-20
+
+* Updates
+  * Data updates
+     * WikiPathways - 20261210
+     * COMPARTMENTS - 2026-12
+     * BioGRID - v5.0.264
+     * Open Targets Platform (2026.12)
+     * MSigDB - v2026.2.Hs
+     * KEGG - 20261208
+     * Human Protein Atlas - v26.0
+     * UniProt KB - 2026_04
+     * STRING - v12.5
+     
 ## Version 1.6.2
 
 * Date: 2026-08-06

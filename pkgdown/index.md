@@ -30,7 +30,7 @@ __NOTE__: _Web-based access to oncoEnrichR is unfortunately not operating with t
 
 <br>
 
-<img src="man/figures/oncoenrichr_overview.png" align="center" border="0"/>
+<img alt="Overview of the oncoEnrichR workflow, from a human gene set to annotation and analysis modules" src="man/figures/oncoenrichr_overview.png" align="center" border="0"/>
 
 <br><br>
 
@@ -110,7 +110,7 @@ Sigve Nakken, Sveinung Gundersen, Fabian L. M. Bernal, Dimitris Polychronopoulos
 
 ## Example report
 
-<a href="https://doi.org/10.5281/zenodo.21814264"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.21814264.svg" alt="DOI"/></a>
+<a href="https://doi.org/10.5281/zenodo.4022173"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.4022173.svg" alt="DOI"/></a>
 
 <br>
 
@@ -138,9 +138,9 @@ node)](https://elixir.no/organization/organisation/elixir-uio).
 <p float="left">
 
 <a href="https://www.med.uio.no/cancell/english/">
-<img src="img/can-cell.png" width="150"/> </a>
+<img alt="CanCell logo" src="img/can-cell.png" width="150"/> </a>
 &nbsp; &nbsp; &nbsp;
 <a href="https://elixir.no/organization/organisation/elixir-uio">
-<img src="img/elixir_norway.png" width="200"/> </a>
+<img alt="ELIXIR Norway logo" src="img/elixir_norway.png" width="200"/> </a>
 
 </p>

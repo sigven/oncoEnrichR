@@ -8,7 +8,7 @@
 
 * Using consensus transcript expression data from the [Human Protein Atlas (HPA)](https://www.proteinatlas.org/humanproteome/tissue), we assess whether genes in the query set are preferentially expressed in specific tissues or cell types
   * Tissue data covers [51 normal tissue types](https://www.proteinatlas.org/humanproteome/tissue/data#consensus_tissues_rna) (consensus of HPA and GTEx). Expression unit: [_normalized_ transcripts pr million (nTPM)](https://www.proteinatlas.org/humanproteome/tissue/method/transcriptomics)
-  * Cell type data covers [53 cell type groups](https://www.proteinatlas.org/humanproteome/single+cell/single+cell+type/data#cell_type_group_data) derived from single-cell RNA-seq. Expression unit: [nCPM](https://www.proteinatlas.org/humanproteome/tissue/method/transcriptomics)
+  * Cell type data covers [54 cell type groups](https://www.proteinatlas.org/humanproteome/single+cell/single+cell+type/data#cell_type_group_data) derived from single-cell RNA-seq. Expression unit: [nCPM](https://www.proteinatlas.org/humanproteome/tissue/method/transcriptomics)
 * Two complementary analyses are provided for each resolution (tissue/cell type):
   1. **Expression specificity**: for each query gene, a _tau_ index (0 = ubiquitously expressed, 1 = highly tissue/cell-type-specific; [Yanai et al., Bioinformatics, 2005](https://doi.org/10.1093/bioinformatics/bti042)), along with its most highly expressed context(s)
   2. **Enrichment**: for each tissue/cell type, a hypergeometric test of whether query genes are overrepresented among the genes most highly expressed there (top 25% by expression) - only contexts with an adjusted (Benjamini-Hochberg) p-value < `r onc_enrich_report[['config']][['cell_tissue']][['fdr_threshold']]` are listed

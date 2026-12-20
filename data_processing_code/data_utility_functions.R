@@ -274,7 +274,7 @@ get_opentarget_associations <-
   function(raw_db_dir = NULL,
            min_overall_score = 0.01,
            min_num_sources = 2,
-           release = "2025.06",
+           release = "2026.09",
            direct_associations_only = F,
            update = F){
 
@@ -2461,259 +2461,52 @@ generate_gene_xref_df <- function(
 #
 #   }
 
-quantify_gene_cancer_relevance <- function(
+## Gene cancer relevance ranks and the underlying target-disease associations
+## (Open Targets Platform) are calculated in geneOncoX - here they are shaped
+## into the 'otdb' structure used by oncoEnrichR:
+##  - all: gene-disease associations (with HTML evidence links)
+##  - gene_rank: tissue-specific and global ranks per gene
+##  - max_site_rank: highest tissue-specific rank per gene
+get_otdb_from_geneoncox <- function(
     cache_dir = NA,
-    ot_associations = NULL){
+    opentargets_version = NULL){
 
+  stopifnot(!is.null(opentargets_version))
+  otp <- geneOncoX::get_otp_rank(cache_dir = cache_dir)
+  stopifnot(all(c("metadata", "records", "associations") %in% names(otp)))
+  if(!identical(unique(otp$metadata$source_version), opentargets_version)){
+    stop(paste0(
+      "Open Targets version in geneOncoX (",
+      paste(unique(otp$metadata$source_version), collapse = ", "),
+      ") does not match opentargets_version (", opentargets_version, ")"))
+  }
 
-  phenotype_auxiliary_maps <- phenOncoX::get_aux_maps(
-    cache_dir = cache_dir
-  )
-
-  phenotype_cancer_map <- phenOncoX::get_terms(
-    cache_dir = cache_dir
-  )$records
-
-  umls_concept_map <-
-    phenotype_auxiliary_maps$records$umls$concept
-
-  efo_name_map <-
-    phenotype_auxiliary_maps$records$efo$efo2name
-
-  phenotype_cancer_efo <-
-    umls_concept_map |>
-    dplyr::filter(main_term == T) |>
-    dplyr::select(cui, cui_name) |>
-    dplyr::distinct() |>
-    dplyr::inner_join(
-      dplyr::select(phenotype_cancer_map,
-                    efo_id, cui,
-                    cui_name, primary_site),
-      by = c("cui", "cui_name"), multiple = "all",
-      relationship = "many-to-many") |>
-    dplyr::rename(disease_efo_id = efo_id) |>
-    dplyr::filter(!is.na(disease_efo_id)) |>
-    dplyr::mutate(cancer_phenotype = TRUE) |>
-    dplyr::distinct()
-
-  phenotypes_non_primary <- phenotype_cancer_efo |>
-    dplyr::filter(is.na(primary_site))
-
-  phenotypes_primary <- phenotype_cancer_efo |>
-    dplyr::filter(!is.na(primary_site))
-
-  phenotypes_non_primary <- phenotypes_non_primary |>
-    dplyr::anti_join(
-      phenotypes_primary, by = c("disease_efo_id","cui")) |>
-    dplyr::select(-primary_site)
-
-  ### Hereditary breast/ovarian cancer syndrome
-  df <- data.frame(primary_site = 'Breast', cui = 'C0677776', stringsAsFactors = F)
-  df <- dplyr::bind_rows(df, data.frame(primary_site = 'Ovary/Fallopian Tube', cui = 'C0677776', stringsAsFactors = F))
-
-  phenotypes_hered_brca_ov <- phenotypes_non_primary |>
-    dplyr::left_join(df, by = "cui", multiple = "all",
-                     relationship = "many-to-many") |>
-    dplyr::filter(!is.na(primary_site))
-  ###
-
-  phenotypes_other <- phenotypes_non_primary |>
-    dplyr::anti_join(phenotypes_hered_brca_ov, by = "cui") |>
-    dplyr::mutate(primary_site = dplyr::case_when(
-      stringr::str_detect(tolower(cui_name), "breast") ~ "Breast",
-      stringr::str_detect(tolower(cui_name), "meningioma") ~ "CNS/Brain",
-      stringr::str_detect(tolower(cui_name), "cancer-predisposing") ~ "Other/Unknown",
-      stringr::str_detect(tolower(cui_name), "ovarian|fallopian tube") ~ "Ovary/Fallopian Tube",
-      stringr::str_detect(tolower(cui_name), "wilms|papillary renal cell|renal cell carcinoma|renal cell cancer") ~ "Kidney",
-      stringr::str_detect(tolower(cui_name), "pancreatic") ~ "Pancreas",
-      stringr::str_detect(tolower(cui_name), "lynch|polyposis") ~ "Colon/Rectum",
-      stringr::str_detect(tolower(cui_name), "hereditary gastric") ~ "Esophagus/Stomach",
-      stringr::str_detect(tolower(cui_name), "prostate") ~ "Prostate",
-      stringr::str_detect(tolower(cui_name), "xeroderma|melanoma") ~ "Skin",
-      stringr::str_detect(tolower(cui_name), "retinoblastoma") ~ "Eye",
-      stringr::str_detect(tolower(cui_name), "medullary thyroid|follicular thyroid|papillary thyroid") ~ "Thyroid",
-      TRUE ~ as.character(NA)
-    ))
-
-
-  all_cancer_phenotypes_efo <-
-    phenotypes_primary |>
-    dplyr::bind_rows(phenotypes_hered_brca_ov) |>
-    dplyr::bind_rows(phenotypes_other)
-
-  otdb_tmp <- as.data.frame(
-    dplyr::select(ot_associations,
-                  ot_association,
-                  #symbol,
-                  ensembl_gene_id) |>
-      dplyr::filter(!is.na(ot_association)) |>
-      tidyr::separate_rows(ot_association, sep="&") |>
-      tidyr::separate(
-        ot_association,
-        sep=":",
-        c('disease_efo_id',
-          'direct_ot_association',
-          'ot_datatype_support',
-          'ot_association_score')) |>
-      dplyr::mutate(ot_association_score =
-                      as.numeric(ot_association_score)) |>
-      dplyr::filter(!is.na(disease_efo_id)) |>
-
-      dplyr::mutate(
-        disease_efo_id = stringr::str_replace(disease_efo_id,"_",":")) |>
-      dplyr::left_join(
-        dplyr::select(efo_name_map,
-                      efo_id, efo_name),
-        by = c("disease_efo_id" = "efo_id"),
-        multiple = "all",
-        relationship = "many-to-many") |>
-      ## exclude non-specific cancer associations
-      dplyr::filter(
-        !stringr::str_detect(
-          tolower(efo_name),
-          "^(((urogenital|mixed|papillary|hereditary|familial|susceptibility|syndrome|small cell|clear cell|squamous cell|digestive system|endocrine|metastatic|invasive|pharynx|vascular|intestinal|cystic|mucinous|epithelial|benign) )?(neoplasm|carcinoma|adenocarcinoma|cancer))$")
-      ) |>
-      dplyr::filter(
-        !stringr::str_detect(
-          tolower(efo_name)," neoplasm$"
-        )
-      ) |>
-      dplyr::left_join(
-        dplyr::select(all_cancer_phenotypes_efo,
-                      disease_efo_id,
-                      primary_site,
-                      cancer_phenotype),
-        by=c("disease_efo_id"),
-        multiple = "all",
-        relationship = "many-to-many") |>
-      dplyr::mutate(
-        cancer_phenotype =
-          dplyr::if_else(
-            is.na(cancer_phenotype) &
-              stringr::str_detect(
-                tolower(efo_name),
-                "carcinoma|tumor|cancer|neoplasm|melanoma|myeloma|hemangioma|astrocytoma|leiomyoma|leukemia|lymphoma|barrett|glioma|sarcoma|blastoma|teratoma|seminoma"),
-            TRUE, as.logical(cancer_phenotype))) |>
-      dplyr::mutate(
-        cancer_phenotype =
-          dplyr::if_else(
-            is.na(cancer_phenotype) &
-              stringr::str_detect(
-                tolower(efo_name),
-                "hereditary|familial|susceptibility|syndrome") &
-              stringr::str_detect(
-                tolower(efo_name),
-                "tumor|cancer|lynch|carcinoma|sarcoma|melanoma|blastoma"),
-            TRUE, as.logical(cancer_phenotype))) |>
+  otdb <- list()
+  otdb$all <- as.data.frame(
+    otp$associations |>
+      dplyr::select(-entrezgene) |>
+      dplyr::distinct() |>
       dplyr::mutate(
         ot_link = paste0(
           "<a href='https://platform.opentargets.org/evidence/",
           ensembl_gene_id,"/",
           stringr::str_replace(disease_efo_id,":","_"),
-          "' target=\"_blank\">", stringr::str_to_title(efo_name),"</a>")) |>
-      dplyr::distinct() |>
+          "' target=\"_blank\">", stringr::str_to_title(efo_name),"</a>"))
+  )
+
+  otdb$gene_rank <- as.data.frame(
+    otp$records |>
+      dplyr::select(-entrezgene) |>
       dplyr::distinct()
   )
 
-  set1 <- otdb_tmp |>
-    dplyr::filter(!is.na(primary_site)) |>
-    dplyr::distinct()
-
-  set2 <- otdb_tmp |>
-    dplyr::filter(is.na(primary_site) & cancer_phenotype == T) |>
-    dplyr::select(-c(efo_name, primary_site)) |>
-    dplyr::anti_join(
-      dplyr::select(set1, disease_efo_id, ensembl_gene_id),
-      by = c("disease_efo_id","ensembl_gene_id")) |>
-    dplyr::inner_join(
-      dplyr::select(efo_name_map,
-                    efo_id, efo_name, primary_site),
-      by = c("disease_efo_id" = "efo_id"),
-      multiple = "all",
-      relationship = "many-to-many") |>
-    dplyr::distinct() |>
-    dplyr::filter(!is.na(primary_site))
-
-  set12 <- dplyr::bind_rows(set1, set2)
-
-  set3 <- otdb_tmp |>
-    dplyr::anti_join(
-      dplyr::select(set12, disease_efo_id, ensembl_gene_id),
-      by = c("disease_efo_id","ensembl_gene_id")) |>
-    dplyr::distinct()
-
-  otdb_all <- set12 |>
-    dplyr::bind_rows(set3) |>
-    dplyr::arrange(primary_site, ensembl_gene_id,
-                   desc(ot_association_score))
-
-  lgr::lgr$info(
-    glue::glue(
-      "Found {NROW(otdb_all[otdb_all$cancer_phenotype == T,])} ",
-      "gene-cancer associations"))
-
-  otdb_tissue_scores <- as.data.frame(
-    otdb_all |>
-      dplyr::filter(!is.na(primary_site)) |>
-      dplyr::group_by(primary_site, ensembl_gene_id) |>
-      dplyr::summarise(
-        tissue_assoc_score =
-          round(sum(ot_association_score), digits = 6),
-        .groups = "drop"
-      ) |>
-      dplyr::arrange(
-        primary_site, desc(tissue_assoc_score))
-  )
-
-  otdb_site_rank <- data.frame()
-  for(s in unique(otdb_tissue_scores$primary_site)){
-    tmp <- otdb_tissue_scores |>
-      dplyr::filter(primary_site == s) |>
-      dplyr::mutate(
-        tissue_assoc_rank =
-          round(dplyr::percent_rank(tissue_assoc_score),
-                digits = 6)
-      )
-    otdb_site_rank <- otdb_site_rank |>
-      dplyr::bind_rows(tmp)
-  }
-
-  otdb_global_rank <- as.data.frame(
-    otdb_site_rank |>
-      dplyr::group_by(.data$ensembl_gene_id) |>
-      dplyr::summarise(
-        global_assoc_score = sum(
-          .data$tissue_assoc_rank),
-        .groups = "drop") |>
-      dplyr::ungroup() |>
-      dplyr::arrange(
-        dplyr::desc(.data$global_assoc_score)) |>
-      dplyr::mutate(
-        global_assoc_rank = round(
-          dplyr::percent_rank(.data$global_assoc_score),
-          digits = 5))
-  )
-
-  otdb_max_site_rank <- as.data.frame(
-    otdb_site_rank |>
-      dplyr::arrange(desc(tissue_assoc_rank)) |>
-      dplyr::select(ensembl_gene_id, tissue_assoc_rank) |>
+  otdb$max_site_rank <- as.data.frame(
+    otdb$gene_rank |>
       dplyr::group_by(ensembl_gene_id) |>
       dplyr::summarise(
         cancer_max_rank = max(tissue_assoc_rank),
         .groups = "drop")
   )
-
-  otdb <- list()
-  otdb$all <- otdb_all
-  otdb$gene_rank <- otdb_site_rank |>
-    dplyr::left_join(
-      otdb_global_rank,
-      by = "ensembl_gene_id", multiple = "all",
-      relationship = "many-to-many")
-
-  #otdb$site_rank <- otdb_site_rank
-  otdb$max_site_rank <- otdb_max_site_rank
 
   return(otdb)
 
@@ -2927,7 +2720,7 @@ get_hpa_associations <- function(
     file = file.path(
       raw_db_dir,
       "hpa",
-      "proteinatlas.tsv.gz"
+      "proteinatlas.tsv.zip"
     ),
     show_col_types = F) |>
     janitor::clean_names() |>
@@ -2936,9 +2729,11 @@ get_hpa_associations <- function(
         paste0(
           "ensembl|cancer_prognostics|antibody|rna_cancer",
           "|rna_tissue|rna_single_cell|subcellular"))) |>
+    ## exclude specificity scores, and the cell type group columns
+    ## (handled separately, see get_tissue_celltype_specificity)
     dplyr::select(
       !dplyr::matches(
-        "_score"
+        "_score|rna_single_cell_type_group"
       )
     ) |>
     dplyr::rename(

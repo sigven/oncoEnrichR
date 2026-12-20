@@ -15,7 +15,7 @@ In order to establish an overall ranking of genes with respect to cancer relevan
 
 <br>
 <p align="center">
-  <a href = "module_screenshots/oncoEnrichR_SuppFigure1.png"><img src="module_screenshots/oncoEnrichR_SuppFigure1.png" width = "750" height = "600" border = 0>
+  <a href = "module_screenshots/oncoEnrichR_SuppFigure1.png"><img alt="Illustration of how gene-tumor type ranks are summarized into a global pancancer cancer-relevance rank per gene" src="module_screenshots/oncoEnrichR_SuppFigure1.png" width = "750" height = "600" border = 0>
   </a>
 </p>
 <br>
