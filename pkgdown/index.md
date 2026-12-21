@@ -94,6 +94,7 @@ See also the [output views](articles/output.html) that addresses each of the que
 
 ## News
 
+-   December 21st 2026: [**1.6.3 release**](articles/CHANGELOG.html#version-1-6-3)
 -   August 6th 2026: [**1.6.2 release**](articles/CHANGELOG.html#version-1-6-2)
 -   December 17th 2025: [**1.6.1 release**](articles/CHANGELOG.html#version-1-6-1)
 -   September 19th 2025: [**1.6.0 release**](articles/CHANGELOG.html#version-1-6-0)

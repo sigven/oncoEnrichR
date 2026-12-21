@@ -34,6 +34,7 @@ cancer-relevant annotations and analyses in an interactive report.
 
 ## News
 
+-   December 21th 2026: [**1.6.3 release**](https://sigven.github.io/oncoEnrichR/articles/CHANGELOG.html#version-1-6-3)
 -   August 6th 2026: [**1.6.2 release**](https://sigven.github.io/oncoEnrichR/articles/CHANGELOG.html#version-1-6-2)
 -   December 16th 2025: [**1.6.1 release**](https://sigven.github.io/oncoEnrichR/articles/CHANGELOG.html#version-1-6-1)
 -   September 19th 2025: [**1.6.0 release**](https://sigven.github.io/oncoEnrichR/articles/CHANGELOG.html#version-1-6-0)
