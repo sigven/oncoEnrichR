@@ -9,7 +9,7 @@ vignette: >
 
 ## Version 1.6.3
 
-* Date: 2026-12-20
+* Date: 2026-12-21
 
 * Updates
   * Data updates
@@ -23,6 +23,11 @@ vignette: >
      * UniProt KB - 2026_04
      * STRING - v12.5
      
+  * Improved oncogene/tumor suppressor gene classification (via [geneOncoX](https://github.com/sigven/geneOncoX) v1.4.8)
+    * Fixed a bug that silently dropped genes supported by CancerMine alone for a single role (>= 20 citations, none for the opposite role) from the classification, e.g. *HGF*, *EML4*, *EGF*, *FASN*, *PTTG1*, *BMI1*
+    * Fixed a bug that dropped CancerMine tumor suppressor annotations for genes lacking CancerMine oncogene/driver evidence
+    * Proto-oncogenes: 421 -> 506, tumor suppressors: 379 -> 385 (all newly classified genes are CancerMine-only, with *Moderate* confidence level)
+
 ## Version 1.6.2
 
 * Date: 2026-08-06
