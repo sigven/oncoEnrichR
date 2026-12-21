@@ -19,7 +19,7 @@ interactive report (examples from the report shown below).
 
 Web-based access to **oncoEnrichR** (through the [Galaxy
 platform](https://usegalaxy.org/)) is available at
-[**https://oncotools.elixir.no**](https://oncotools.elixir.no/tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fsigven%2Foncoenrichr%2Foncoenrichr_wrapper%2F1.6.2)
+[**https://oncotools.elixir.no**](https://oncotools.elixir.no/tool_runner?tool_id=toolshed.g2.bx.psu.edu%2Frepos%2Fsigven%2Foncoenrichr%2Foncoenrichr_wrapper%2F1.6.3)
 
 **NOTE**: *Web-based access to oncoEnrichR is unfortunately not
 operating with the latest release due to Galaxy/Docker issues. Please
@@ -27,7 +27,9 @@ use the R package for the latest version of the tool.*
 
   
 
-![](reference/figures/oncoenrichr_overview.png)
+![Overview of the oncoEnrichR workflow, from a human gene set to
+annotation and analysis
+modules](reference/figures/oncoenrichr_overview.png)
 
   
   
@@ -114,7 +116,7 @@ oncoEnrichR** (2023). Int J Cancer.
 
 ## Example report
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21814264.svg)](https://doi.org/10.5281/zenodo.21814264)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.4022173.svg)](https://doi.org/10.5281/zenodo.4022173)
 
   
 
@@ -144,8 +146,10 @@ node)](https://elixir.no/organization/organisation/elixir-uio).
   
   
 
-[![](img/can-cell.png)](https://www.med.uio.no/cancell/english/)      
-[![](img/elixir_norway.png)](https://elixir.no/organization/organisation/elixir-uio)
+[![CanCell
+logo](img/can-cell.png)](https://www.med.uio.no/cancell/english/)      
+[![ELIXIR Norway
+logo](img/elixir_norway.png)](https://elixir.no/organization/organisation/elixir-uio)
 
 # Package index
 

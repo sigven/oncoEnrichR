@@ -22,7 +22,8 @@ with the tool.
 
   
 
-[![](module_screenshots/query_verification.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/query_verification.jpg)
+[![Screenshot of the Query verification section of the oncoEnrichR HTML
+report](module_screenshots/query_verification.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/query_verification.jpg)
 
   
 
@@ -33,7 +34,9 @@ with the tool.
 
   
 
-[![](module_screenshots/unknown_function.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/unknown_function.jpg)
+[![Screenshot of the Poorly characterized genes section of the
+oncoEnrichR HTML
+report](module_screenshots/unknown_function.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/unknown_function.jpg)
 
   
 
@@ -45,10 +48,14 @@ with the tool.
 
   
 
-[![](module_screenshots/cancer_association_I.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/cancer_association_I.jpg)  
+[![Screenshot of the Cancer associations section of the oncoEnrichR HTML
+report (part
+I)](module_screenshots/cancer_association_I.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/cancer_association_I.jpg)  
   
   
-[![](module_screenshots/cancer_association_II.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/cancer_association_II.jpg)
+[![Screenshot of the Cancer associations section of the oncoEnrichR HTML
+report (part
+II)](module_screenshots/cancer_association_II.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/cancer_association_II.jpg)
 
   
 
@@ -58,7 +65,9 @@ with the tool.
 
   
 
-[![](module_screenshots/cancer_hallmarks.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/cancer_hallmarks.jpg)
+[![Screenshot of the Cancer hallmark evidence section of the oncoEnrichR
+HTML
+report](module_screenshots/cancer_hallmarks.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/cancer_hallmarks.jpg)
 
   
 
@@ -71,10 +80,14 @@ with the tool.
 
   
 
-[![](module_screenshots/drug_I.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/drug_I.jpg)  
+[![Screenshot of the Drug associations section of the oncoEnrichR HTML
+report (part
+I)](module_screenshots/drug_I.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/drug_I.jpg)  
   
   
-[![](module_screenshots/drug_II.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/drug_II.jpg)
+[![Screenshot of the Drug associations section of the oncoEnrichR HTML
+report (part
+II)](module_screenshots/drug_II.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/drug_II.jpg)
 
   
 
@@ -85,7 +98,8 @@ with the tool.
 
   
 
-[![](module_screenshots/synthetic_lethality.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/synthetic_lethality.jpg)
+[![Screenshot of the Synthetic lethality section of the oncoEnrichR HTML
+report](module_screenshots/synthetic_lethality.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/synthetic_lethality.jpg)
 
   
 
@@ -97,10 +111,14 @@ with the tool.
 
   
 
-[![](module_screenshots/fitness_I.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/fitness_I.jpg)  
+[![Screenshot of the Gene fitness scores section of the oncoEnrichR HTML
+report (part
+I)](module_screenshots/fitness_I.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/fitness_I.jpg)  
   
   
-[![](module_screenshots/fitness_II.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/fitness_II.jpg)
+[![Screenshot of the Gene fitness scores section of the oncoEnrichR HTML
+report (part
+II)](module_screenshots/fitness_II.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/fitness_II.jpg)
 
   
 
@@ -111,7 +129,8 @@ with the tool.
 
   
 
-[![](module_screenshots/protein_complex.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/protein_complex.jpg)
+[![Screenshot of the Protein complexes section of the oncoEnrichR HTML
+report](module_screenshots/protein_complex.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/protein_complex.jpg)
 
   
 
@@ -122,7 +141,8 @@ with the tool.
 
   
 
-[![](module_screenshots/protein_domains.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/protein_domains.jpg)
+[![Screenshot of the Protein domains section of the oncoEnrichR HTML
+report](module_screenshots/protein_domains.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/protein_domains.jpg)
 
   
 
@@ -134,10 +154,14 @@ with the tool.
 
   
 
-[![](module_screenshots/ppi_I.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/ppi_I.jpg)  
+[![Screenshot of the Protein-protein interaction network section of the
+oncoEnrichR HTML report (part
+I)](module_screenshots/ppi_I.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/ppi_I.jpg)  
   
   
-[![](module_screenshots/ppi_II.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/ppi_II.jpg)
+[![Screenshot of the Protein-protein interaction network section of the
+oncoEnrichR HTML report (part
+II)](module_screenshots/ppi_II.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/ppi_II.jpg)
 
   
 
@@ -149,10 +173,14 @@ with the tool.
 
   
 
-[![](module_screenshots/regulatory_I.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/regulatory_I.jpg)  
+[![Screenshot of the Regulatory interactions section of the oncoEnrichR
+HTML report (part
+I)](module_screenshots/regulatory_I.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/regulatory_I.jpg)  
   
   
-[![](module_screenshots/regulatory_II.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/regulatory_II.jpg)
+[![Screenshot of the Regulatory interactions section of the oncoEnrichR
+HTML report (part
+II)](module_screenshots/regulatory_II.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/regulatory_II.jpg)
 
   
 
@@ -162,10 +190,14 @@ with the tool.
 
   
 
-[![](module_screenshots/subcell_I.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/subcell_I.jpg)  
+[![Screenshot of the Subcellular compartments section of the oncoEnrichR
+HTML report (part
+I)](module_screenshots/subcell_I.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/subcell_I.jpg)  
   
   
-[![](module_screenshots/subcell_II.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/subcell_II.jpg)
+[![Screenshot of the Subcellular compartments section of the oncoEnrichR
+HTML report (part
+II)](module_screenshots/subcell_II.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/subcell_II.jpg)
 
   
 
@@ -176,10 +208,14 @@ with the tool.
 
   
 
-[![](module_screenshots/enrichment_I.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/enrichment_I.jpg)  
+[![Screenshot of the Function and pathway enrichment section of the
+oncoEnrichR HTML report (part
+I)](module_screenshots/enrichment_I.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/enrichment_I.jpg)  
   
   
-[![](module_screenshots/enrichment_II.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/enrichment_II.jpg)
+[![Screenshot of the Function and pathway enrichment section of the
+oncoEnrichR HTML report (part
+II)](module_screenshots/enrichment_II.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/enrichment_II.jpg)
 
   
 
@@ -190,16 +226,24 @@ with the tool.
 
   
 
-[![](module_screenshots/aberration_I.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/aberration_I.jpg)  
+[![Screenshot of the Tumor aberration frequencies section of the
+oncoEnrichR HTML report (part
+I)](module_screenshots/aberration_I.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/aberration_I.jpg)  
   
   
-[![](module_screenshots/aberration_II.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/aberration_II.jpg)  
+[![Screenshot of the Tumor aberration frequencies section of the
+oncoEnrichR HTML report (part
+II)](module_screenshots/aberration_II.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/aberration_II.jpg)  
   
   
-[![](module_screenshots/aberration_III.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/aberration_III.jpg)  
+[![Screenshot of the Tumor aberration frequencies section of the
+oncoEnrichR HTML report (part
+III)](module_screenshots/aberration_III.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/aberration_III.jpg)  
   
   
-[![](module_screenshots/aberration_IV.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/aberration_IV.jpg)
+[![Screenshot of the Tumor aberration frequencies section of the
+oncoEnrichR HTML report (part
+IV)](module_screenshots/aberration_IV.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/aberration_IV.jpg)
 
   
 
@@ -210,7 +254,8 @@ with the tool.
 
   
 
-[![](module_screenshots/tumor_coexpression.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/tumor_coexpression.jpg)
+[![Screenshot of the Tumor co-expression section of the oncoEnrichR HTML
+report](module_screenshots/tumor_coexpression.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/tumor_coexpression.jpg)
 
   
 
@@ -222,10 +267,14 @@ with the tool.
 
   
 
-[![](module_screenshots/prognostic_I.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/prognostic_I.jpg)  
+[![Screenshot of the Prognostic associations section of the oncoEnrichR
+HTML report (part
+I)](module_screenshots/prognostic_I.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/prognostic_I.jpg)  
   
   
-[![](module_screenshots/prognostic_II.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/prognostic_II.jpg)
+[![Screenshot of the Prognostic associations section of the oncoEnrichR
+HTML report (part
+II)](module_screenshots/prognostic_II.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/prognostic_II.jpg)
 
 ### Excel workbook
 
@@ -235,6 +284,7 @@ with the tool.
 
   
 
-[![](module_screenshots/excel.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/excel.jpg)
+[![Screenshot of the oncoEnrichR Excel workbook
+output](module_screenshots/excel.jpg)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/excel.jpg)
 
   

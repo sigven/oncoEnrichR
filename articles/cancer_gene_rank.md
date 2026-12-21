@@ -30,7 +30,9 @@ ranked and scaled between 0 and 1 (illustration below).
 
   
 
-[![](module_screenshots/oncoEnrichR_SuppFigure1.png)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/oncoEnrichR_SuppFigure1.png)
+[![Illustration of how gene-tumor type ranks are summarized into a
+global pancancer cancer-relevance rank per
+gene](module_screenshots/oncoEnrichR_SuppFigure1.png)](https://sigven.github.io/oncoEnrichR/articles/module_screenshots/oncoEnrichR_SuppFigure1.png)
 
   
 

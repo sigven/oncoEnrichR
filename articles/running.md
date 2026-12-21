@@ -116,7 +116,7 @@ configurations for the `onco_enrich` method:
 - `project_owner = "Raught et al."`
 
 and produced the [following HTML report with
-results](https://doi.org/10.5281/zenodo.17958385).
+results](https://doi.org/10.5281/zenodo.4022173).
 
 Below are R commands provided to reproduce the example output. **NOTE**:
 Replace “\<LOCAL_FOLDER\>” with a directory on your local computer:
